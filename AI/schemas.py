@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field, AfterValidator
 from typing import Annotated
-
+import json
 
 class CoursePlan(BaseModel):
     title: Annotated[str, Field(max_length=250)]
@@ -39,3 +39,11 @@ QuizOptionsList = Annotated[
 class QuizPlan(BaseModel):
     question_text: str
     options: QuizOptionsList
+
+
+class ChatSchemas(BaseModel):
+    massage_for_user: Annotated[str, Field(max_length=1000, description="answers for the user")] 
+    tools: Annotated[int, Field(ge=0, le=2, description="depending on the tool")]
+    detail: Annotated[str, Field(max_length=1000, description="depending on the tool")]
+
+ReturnChatSchemas = json.dumps(ChatSchemas.model_json_schema(), ensure_ascii=False)

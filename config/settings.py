@@ -95,7 +95,7 @@ TEMPLATES = [
 CACHES = {
     'default': {
         'BACKEND': 'django_redis.cache.RedisCache',
-        'LOCATION': os.getenv('REDIS_URL'),
+        'LOCATION': os.getenv('REDIS_URL', "redis://127.0.0.1:6379/2"),
         'OPTIONS': {
             'CLIENT_CLASS': 'django_redis.client.DefaultClient',
         }
@@ -163,17 +163,21 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-CELERY_BROKER_URL = 'redis://localhost:6379/0'
+CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL")
+CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND")
 
-CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
+# CELERY_ACCEPT_CONTENT = ['json']
+# CELERY_TASK_SERIALIZER = 'json'
+# CELERY_RESULT_SERIALIZER = 'json'
 
-CELERY_ACCEPT_CONTENT = ['json']
-CELERY_TASK_SERIALIZER = 'json'
-CELERY_RESULT_SERIALIZER = 'json'
+REDIS_HOST = os.getenv("REDIS_URL")
+REDIS_PORT = os.getenv("REDIS_PORT")
+REDIS_DB = os.getenv("REDIS_DB")
 
 AI_API_KEY = os.getenv("AI_API_KEY")
-AI_MODEL = os.getenv("AI_MODEL")
+AI_MODEL_MEDIUM = os.getenv("AI_MODEL_MEDIUM")
+AI_MODEL_LIGHT = os.getenv("AI_MODEL_LIGHT")
 AI_URL = os.getenv("AI_BASE_URL")
 
-if not all([AI_API_KEY, AI_MODEL, AI_URL]):
-    raise ValueError("Error: Required keys are missing from the .env file (AI_API_KEY, AI_MODEL, AI_URL)")
+if not all([AI_API_KEY, AI_MODEL_MEDIUM, AI_MODEL_LIGHT, AI_URL]):
+    raise ValueError("Error: Required keys are missing from the .env file")

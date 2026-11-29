@@ -19,12 +19,12 @@ from .serializers import (
     CourseRequestSerializer
 )
 from .permissions import IsAdminOrTeacherOrReadOnly, IsSolver
-from ai.agent import (
-    generate_course_plan,
-    generate_lesson_plan,
-    generate_task_plan
-)
-from ai.course import CreateCoursePlan
+# from ai.agent import (
+#     generate_course_plan,
+#     generate_lesson_plan,
+#     generate_task_plan
+# )
+# from ai.course import CreateCoursePlan
 from users.models import User
 
 
