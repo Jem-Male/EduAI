@@ -1,11 +1,15 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from .serializers import MessageSerializer
+from rest_framework.permissions import IsAuthenticated
+from users.models import User
 
 from .chat import AI
 from .service import Service
 
 class AiAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+    
     def get(self, request):
         return Response({
             "POST": {
@@ -23,5 +27,5 @@ class AiAPIView(APIView):
         serializer = MessageSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
-        response = Service.chat(f"message: {data['message']}, language: {data['language']}") #  type: ignore
+        response = Service.chat(f"message: {data['message']}, language: {data['language']}", request.user) #  type: ignore
         return Response(response)

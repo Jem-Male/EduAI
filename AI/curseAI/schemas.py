@@ -25,6 +25,7 @@ class LessonPlanSchema(BaseModel):
 
 class CursePlanSchema(BaseModel):
     title: Annotated[str, Field(max_length=250, description='Course name')]
+    description: Annotated[str, Field(max_length=1000, description='Course description')]
     lessons: list[LessonPlanSchema]
 
 ReturnSchemaCursePlan = json.dumps(CursePlanSchema.model_json_schema(), ensure_ascii=False)

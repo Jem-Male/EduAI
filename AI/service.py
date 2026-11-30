@@ -1,4 +1,3 @@
-
 from courses.models import Course
 from users.models import User
 from ai.schemas import ReturnChatSchemas, ChatSchemas
@@ -6,7 +5,10 @@ from ai.chat import AI
 from ai.curseAI.create import create_curse
 import json
 from ai.tasks import task_create_curse
-from ai.reds import R
+from users.models import User
+from django.db.models import F
+from rest_framework.response import Response
+from ai.models import ChatHistory
 
 instructions = rf"""You are an AI assistant 
 operating within the EduAI system, which is 
@@ -49,9 +51,14 @@ the opening brace {{ or after the closing brace }}.
 
 class Service():    
     @staticmethod
-    def chat(message: str):
+    def chat(message: str, user: User):
         response = AI.get_chat_response(message, instructions)
         result = ChatSchemas.model_validate_json(response)
+        ChatHistory.objects.create(
+            user=user,
+            message_user=message,
+            message_ai=response
+        )
         if result.tools == 0:
             return result.massage_for_user
         if result.tools == 1:
@@ -59,9 +66,25 @@ class Service():
             curses = json.dumps(curses_list, ensure_ascii=False, default=str)
             search = AI.get_chat_response(curses, instructions)
             sres = ChatSchemas.model_validate_json(search)
+            ChatHistory.objects.create(
+                user=user,
+                message_user=message,
+                message_ai=sres
+            )
             return sres.massage_for_user
         if result.tools == 2:
-            task = task_create_curse.delay(result.detail) # type: ignore
+            task = task_create_curse.delay(result.detail, user) # type: ignore
+            updated = User.objects.filter(id=user.id, ai_limit__gt=0).update(
+                ai_limit=F("ai_limit") - 1
+            )
+            if not updated:
+                return Response({"error": "Лимит запросов по ИИ созданию курса исчерпан"}, status=403)
+            user.ai_limit -= 1
+            ChatHistory.objects.create(
+                user=user,
+                message_user=message,
+                message_ai=response
+            )
             return {
                 "message": result.massage_for_user,
                 "task_id": task.id
