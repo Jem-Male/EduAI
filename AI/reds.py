@@ -3,6 +3,7 @@ from django.conf import settings
 # from users.models import User
 import uuid
 import json
+from ai.curseAI.schemas import CursePlanSchema
 
 r = Redis(
     host=settings.REDIS_HOST,
@@ -31,3 +32,9 @@ class R():
         data["messages"].append({"role": role, "content": content})
         r.set(f"chats:{user_id}", data)
         return True
+    
+    @staticmethod
+    def course_cache(curse):
+        id = uuid.uuid4
+        res = r.set(f"curse:{id}", curse) 
+        return {"id": id, "result": res}

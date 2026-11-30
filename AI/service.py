@@ -6,9 +6,9 @@ from ai.chat import AI
 from ai.curseAI.create import create_curse
 import json
 from ai.tasks import task_create_curse
-# from ai.reds import R
+from ai.reds import R
 
-instructions = f"""You are an AI assistant 
+instructions = rf"""You are an AI assistant 
 operating within the EduAI system, which is 
 designed for educational purposes. You provide 
 assistance on topics related to our platform;
@@ -36,9 +36,18 @@ provide more detailed information. The course structure
 consists of 10 parts: 6 introductory sections, 3 tests, 
 and 1 question. You simply provide the topic and the general 
 direction, and the AI ​​will generate the rest.
+RESPOND STRICTLY IN VALID JSON FORMAT.
+Generation rules:
+1. Return ONLY a single, valid JSON object containing the populated data.
+2. DO NOT include a JSON schema description (do not use keys such 
+as "properties", "type", "required", etc.).
+3. DO NOT wrap the response in Markdown blocks (no ```json or ```).
+4. DO NOT add any text, comments, greetings, or characters before 
+the opening brace {{ or after the closing brace }}.
+5. All double quotes within text values ​​must be escaped using a backslash (\").
 """
 
-class Service():
+class Service():    
     @staticmethod
     def chat(message: str):
         response = AI.get_chat_response(message, instructions)

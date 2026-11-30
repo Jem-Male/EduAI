@@ -15,17 +15,17 @@ def create_curse(theme: str):
             lesson = create_lesson(les)
             print(lesson[0])
             cache.append({"role": "assistant", "content": lesson[1]})
-            lessons.append(lesson[0])
+            lessons.append(lesson[0].model_dump())
         quiz = create_quiz(cache)
         print(quiz[0])
         task = create_task(cache)
         print(task)
         
         return {
-            "plan": plan[1],
+            "plan": plan[0].model_dump(),
             "lessons": lessons,
-            "quiz": quiz[1],
-            "task": task[1]
+            "quiz": quiz[0].model_dump(),
+            "task": task[0].model_dump()
         }
         
     except Exception as e:
