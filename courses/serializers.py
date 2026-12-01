@@ -48,7 +48,7 @@ class QuizSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Quiz
-        fields = ['id', 'course', 'position', 'answer', 'question_text', 'options', 'created_at']
+        fields = ['id', 'course', 'position', 'question_text', 'options', 'created_at']
         read_only_fields = ['position', 'created_at']
     
     def validate_course(self, value):

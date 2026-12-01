@@ -39,20 +39,22 @@ class SaveCourse():
         )
     
     @classmethod
-    def save_quiz(cls, plan: QuizListSchema, course: Course) -> tuple[Quiz, list]:
-        for quiz in plan:
+    def save_quiz(cls, plan: QuizListSchema, course: Course) -> list[tuple[Quiz, list]]:
+        saved_quizzes = []
+        for quiz in plan.quizzes:
             quiz_db = Quiz.objects.create(
                 course=course,
-                question_text=plan.options_test
+                question_text=quiz.options_test
             )
             quizs = []
             for qui in quiz.quiz_options:
                 quiz_options = QuizOption.objects.create(
-                    quiz = quiz,
-                    options_test = qui.option_text,
-                    is_correct = qui.is_correct,
-                    feedback = qui.feedback
+                    quiz=quiz_db,
+                    options_test=qui.question_text,
+                    is_correct=qui.is_correct,
+                    feedback=qui.feedback
                 )
                 quizs.append(quiz_options)
-            
-            return quiz_db, quizs
+            saved_quizzes.append((quiz_db, quizs))
+
+        return saved_quizzes

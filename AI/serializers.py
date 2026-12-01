@@ -22,7 +22,7 @@ LANGUAGES = [
 class InstructionSerializer(serializers.ModelSerializer):
     class Meta:
         model = AiInstruction
-        fields = ['__all__']
+        fields = '__all__'
 
 
 class MessageSerializer(serializers.Serializer):

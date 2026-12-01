@@ -48,6 +48,8 @@ class LessonAPIViews(ModelViewSet):
     
     def get_queryset(self): # type: ignore
         user = self.request.user
+        if not user.is_authenticated:
+            return Lesson.objects.none()
         if user.is_superuser:
             return Lesson.objects.all()
         return Lesson.objects.filter(course__creator=user)
@@ -59,6 +61,8 @@ class TaskAPIViews(ModelViewSet):
     
     def get_queryset(self): # type: ignore
         user = self.request.user
+        if not user.is_authenticated:
+            return Task.objects.none()
         if user.is_superuser:
             return Task.objects.all()
         return Task.objects.filter(course__creator=user)
@@ -70,6 +74,8 @@ class QuizAPIViews(ModelViewSet):
     
     def get_queryset(self): # type: ignore
         user = self.request.user
+        if not user.is_authenticated:
+            return Quiz.objects.none()
         if user.is_superuser:
             return Quiz.objects.all()
         return Quiz.objects.filter(course__creator=user)
@@ -99,6 +105,8 @@ class QuizOptionAPIView(ModelViewSet):
 
     def get_queryset(self): # type: ignore
         user = self.request.user
+        if not user.is_authenticated:
+            return QuizOption.objects.none()
         if user.is_superuser:
             return QuizOption.objects.all()
         return QuizOption.objects.filter(quiz__course__creator=user)

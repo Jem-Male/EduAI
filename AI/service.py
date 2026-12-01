@@ -69,17 +69,17 @@ class Service():
             ChatHistory.objects.create(
                 user=user,
                 message_user=message,
-                message_ai=sres
+                message_ai=search
             )
             return sres.massage_for_user
         if result.tools == 2:
-            task = task_create_curse.delay(result.detail, user) # type: ignore
             updated = User.objects.filter(id=user.id, ai_limit__gt=0).update(
                 ai_limit=F("ai_limit") - 1
             )
             if not updated:
                 return Response({"error": "Лимит запросов по ИИ созданию курса исчерпан"}, status=403)
             user.ai_limit -= 1
+            task = task_create_curse.delay(result.detail, user.id) # type: ignore
             ChatHistory.objects.create(
                 user=user,
                 message_user=message,

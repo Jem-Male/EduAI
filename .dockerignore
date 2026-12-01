@@ -1,0 +1,6 @@
+django_lesson/
+.env
+.git/
+readme.md
+__pycache__/
+.venv/

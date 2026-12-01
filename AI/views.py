@@ -28,4 +28,6 @@ class AiAPIView(APIView):
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
         response = Service.chat(f"message: {data['message']}, language: {data['language']}", request.user) #  type: ignore
+        if isinstance(response, Response):
+            return response
         return Response(response)

@@ -30,11 +30,11 @@ class R():
         cache = r.get(f"chats:{user_id}")
         data = json.loads(cache) # type: ignore
         data["messages"].append({"role": role, "content": content})
-        r.set(f"chats:{user_id}", data)
+        r.set(f"chats:{user_id}", json.dumps(data, ensure_ascii=False))
         return True
     
     @staticmethod
     def course_cache(curse):
-        id = uuid.uuid4
+        id = str(uuid.uuid4())
         res = r.set(f"curse:{id}", curse) 
         return {"id": id, "result": res}

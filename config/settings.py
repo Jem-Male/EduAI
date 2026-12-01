@@ -180,5 +180,5 @@ AI_MODEL_LIGHT = os.getenv("AI_MODEL_LIGHT")
 AI_MODEL_HEAVY = os.getenv("AI_MODEL_HEAVY")
 AI_URL = os.getenv("AI_BASE_URL")
 
-if not all([AI_API_KEY, AI_MODEL_MEDIUM, AI_MODEL_LIGHT, AI_URL]):
+if not all([AI_API_KEY, AI_MODEL_MEDIUM, AI_MODEL_LIGHT, AI_MODEL_HEAVY, AI_URL]):
     raise ValueError("Error: Required keys are missing from the .env file")

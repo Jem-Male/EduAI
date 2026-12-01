@@ -3,10 +3,9 @@ from ai.curseAI.planAI import create_plan
 from ai.curseAI.quizAI import create_quiz
 from ai.curseAI.taskAI import create_task
 from ai.course import SaveCourse
-from users.models import User
 
 
-def create_curse(theme: str, user: User):
+def create_curse(theme: str, user):
     cache = []
     try:
         plan = create_plan(theme)
